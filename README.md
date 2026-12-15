@@ -94,3 +94,22 @@ git push
 - **"Ayar gerekli" ekranı:** URL ve anon key'i `App.js`'e yazmadın.
 - **Kayıt sonrası giriş olmuyor:** E-posta doğrulaması açıktır; maili doğrula veya ayarı kapat.
 - **Görevler yüklenmiyor:** `schema.sql`'in hatasız çalıştığını kontrol et.
+
+## Veritabanı Yapısı
+Supabase üzerinde `tasks` tablosu kullanılır (`sql/schema.sql`).
+
+| Sütun | Tür | Açıklama |
+|---|---|---|
+| id | uuid | Benzersiz görev kimliği |
+| user_id | uuid | Görevin sahibi (auth.users) |
+| title | text | Görev adı |
+| priority | text | low / medium / high |
+| due_date | date | Son tarih |
+| completed | boolean | Tamamlandı mı |
+| completed_at | timestamptz | Tamamlanma zamanı |
+| created_at | timestamptz | Oluşturulma zamanı |
+
+RLS (Row Level Security) politikaları sayesinde her kullanıcı yalnızca kendi görevlerini görür, ekler, günceller ve siler.
+
+## Hazırlayan
+**Beyza Gül Davarcı** – Öğrenci No: 26905006
